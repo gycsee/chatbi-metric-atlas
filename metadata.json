@@ -1,0 +1,320 @@
+[
+  {
+    "entity_name": "成交总额",
+    "entity_type": "metric",
+    "description": "所有支付成功的订单总额",
+    "aliases": ["GMV", "销售额", "营收"],
+    "metadata": {
+      "table_name": "fact_sales",
+      "column_name": "pay_amt",
+      "agg": "SUM"
+    }
+  },
+  {
+    "entity_name": "毛利额",
+    "entity_type": "metric",
+    "description": "销售额减去成本",
+    "aliases": ["利润", "GP", "毛利"],
+    "metadata": {
+      "table_name": "fact_sales",
+      "column_name": "profit_amt",
+      "agg": "SUM"
+    }
+  },
+  {
+    "entity_name": "客单价",
+    "entity_type": "metric",
+    "description": "人均消费额",
+    "aliases": ["AOV", "ARPU", "单价"],
+    "metadata": {
+      "table_name": "fact_sales",
+      "column_name": "pay_amt / user_id",
+      "agg": "DERIVED"
+    }
+  },
+  {
+    "entity_name": "下单人数",
+    "entity_type": "metric",
+    "description": "去重付款用户数",
+    "aliases": ["买家", "UV", "付款人"],
+    "metadata": {
+      "table_name": "fact_sales",
+      "column_name": "user_id",
+      "agg": "COUNT_DISTINCT"
+    }
+  },
+  {
+    "entity_name": "新客数",
+    "entity_type": "metric",
+    "description": "首次下单用户",
+    "aliases": ["首单人数", "获客"],
+    "metadata": {
+      "table_name": "fact_sales",
+      "column_name": "user_id",
+      "filter": "is_new=1"
+    }
+  },
+  {
+    "entity_name": "复购率",
+    "entity_type": "metric",
+    "description": "二次购买用户占比",
+    "aliases": ["回购", "Retention"],
+    "metadata": { "table_name": "agg_user", "column_name": "re_buy_rate" }
+  },
+  {
+    "entity_name": "退款金额",
+    "entity_type": "metric",
+    "description": "已退还客户的金额",
+    "aliases": ["退款", "Refund"],
+    "metadata": { "table_name": "fact_refund", "column_name": "ref_amt" }
+  },
+  {
+    "entity_name": "退款率",
+    "entity_type": "metric",
+    "description": "退款占销售比",
+    "aliases": ["退货率", "退款比"],
+    "metadata": {
+      "table_name": "fact_refund",
+      "column_name": "ref_amt / pay_amt"
+    }
+  },
+  {
+    "entity_name": "广告耗费",
+    "entity_type": "metric",
+    "description": "投放广告的总支出",
+    "aliases": ["Cost", "消耗", "推广费"],
+    "metadata": { "table_name": "fact_marketing", "column_name": "spend_amt" }
+  },
+  {
+    "entity_name": "投产比",
+    "entity_type": "metric",
+    "description": "每单位广告支出的产出",
+    "aliases": ["ROAS", "ROI", "回报率"],
+    "metadata": {
+      "table_name": "fact_marketing",
+      "column_name": "pay_amt / spend_amt"
+    }
+  },
+  {
+    "entity_name": "获客成本",
+    "entity_type": "metric",
+    "description": "获得一名新客的平均支出",
+    "aliases": ["CAC", "买量单价"],
+    "metadata": {
+      "table_name": "fact_marketing",
+      "column_name": "spend_amt / new_user_cnt"
+    }
+  },
+  {
+    "entity_name": "用户生命周期价值",
+    "entity_type": "metric",
+    "description": "用户长期贡献的价值",
+    "aliases": ["LTV", "长期价值"],
+    "metadata": { "table_name": "agg_ltv", "column_name": "ltv_90d" }
+  },
+  {
+    "entity_name": "转化率",
+    "entity_type": "metric",
+    "description": "下单用户占访问用户的比例",
+    "aliases": ["CVR", "下单转化"],
+    "metadata": {
+      "table_name": "fact_traffic",
+      "column_name": "order_cnt / visit_cnt"
+    }
+  },
+  {
+    "entity_name": "缺货率",
+    "entity_type": "metric",
+    "description": "订单中缺货商品的比例",
+    "aliases": ["OOS", "断货率"],
+    "metadata": {
+      "table_name": "fact_stock",
+      "column_name": "oos_cnt / total_cnt"
+    }
+  },
+  {
+    "entity_name": "周转天数",
+    "entity_type": "metric",
+    "description": "库存变现速度",
+    "aliases": ["DOI", "库存天数"],
+    "metadata": { "table_name": "fact_stock", "column_name": "inv_days" }
+  },
+  {
+    "entity_name": "平均发货时长",
+    "entity_type": "metric",
+    "description": "从下单到发货的平均耗时",
+    "aliases": ["发货速度", "物流时效"],
+    "metadata": { "table_name": "fact_logistics", "column_name": "ship_hours" }
+  },
+  {
+    "entity_name": "准时妥投率",
+    "entity_type": "metric",
+    "description": "准时送到订单占比",
+    "aliases": ["妥投率", "准时率"],
+    "metadata": {
+      "table_name": "fact_logistics",
+      "column_name": "on_time_rate"
+    }
+  },
+  {
+    "entity_name": "好评率",
+    "entity_type": "metric",
+    "description": "4-5星评价占比",
+    "aliases": ["口碑", "满意度"],
+    "metadata": { "table_name": "fact_comment", "column_name": "good_rate" }
+  },
+  {
+    "entity_name": "投诉率",
+    "entity_type": "metric",
+    "description": "售后投诉占比",
+    "aliases": ["差评率", "Complaint"],
+    "metadata": { "table_name": "fact_aftersale", "column_name": "comp_rate" }
+  },
+  {
+    "entity_name": "优惠金额",
+    "entity_type": "metric",
+    "description": "促销抵扣的总额",
+    "aliases": ["折扣额", "Discount"],
+    "metadata": { "table_name": "fact_sales", "column_name": "discount_amt" }
+  },
+  {
+    "entity_name": "商品名称",
+    "entity_type": "dimension",
+    "description": "SKU或商品的标准名",
+    "aliases": ["品名", "SKU", "标题"],
+    "metadata": { "table_name": "dim_item", "column_name": "item_name" }
+  },
+  {
+    "entity_name": "商品类别",
+    "entity_type": "dimension",
+    "description": "产品类目层级",
+    "aliases": ["品类", "Category"],
+    "metadata": { "table_name": "dim_item", "column_name": "cat_name" }
+  },
+  {
+    "entity_name": "品牌",
+    "entity_type": "dimension",
+    "description": "商品厂商",
+    "aliases": ["Brand", "牌子"],
+    "metadata": { "table_name": "dim_item", "column_name": "brand_name" }
+  },
+  {
+    "entity_name": "用户ID",
+    "entity_type": "dimension",
+    "description": "唯一用户编码",
+    "aliases": ["UID", "账号"],
+    "metadata": { "table_name": "dim_user", "column_name": "user_id" }
+  },
+  {
+    "entity_name": "用户等级",
+    "entity_type": "dimension",
+    "description": "会员体系级别",
+    "aliases": ["Vip", "等级"],
+    "metadata": { "table_name": "dim_user", "column_name": "vip_lvl" }
+  },
+  {
+    "entity_name": "省份",
+    "entity_type": "dimension",
+    "description": "省级行政区",
+    "aliases": ["Province", "省"],
+    "metadata": { "table_name": "dim_geo", "column_name": "prov_name" }
+  },
+  {
+    "entity_name": "城市",
+    "entity_type": "dimension",
+    "description": "地级市名称",
+    "aliases": ["City", "市"],
+    "metadata": { "table_name": "dim_geo", "column_name": "city_name" }
+  },
+  {
+    "entity_name": "渠道",
+    "entity_type": "dimension",
+    "description": "流量来源途径",
+    "aliases": ["Source", "流量来源"],
+    "metadata": { "table_name": "dim_channel", "column_name": "ch_name" }
+  },
+  {
+    "entity_name": "支付方式",
+    "entity_type": "dimension",
+    "description": "结算工具",
+    "aliases": ["PayMethod", "支付渠道"],
+    "metadata": { "table_name": "fact_sales", "column_name": "pay_type" }
+  },
+  {
+    "entity_name": "活动名称",
+    "entity_type": "dimension",
+    "description": "营销活动标题",
+    "aliases": ["Campaign", "促销名"],
+    "metadata": { "table_name": "dim_promo", "column_name": "camp_name" }
+  },
+  {
+    "entity_name": "仓库",
+    "entity_type": "dimension",
+    "description": "存储货物的物理仓",
+    "aliases": ["Warehouse", "仓储"],
+    "metadata": { "table_name": "dim_wh", "column_name": "wh_name" }
+  },
+  {
+    "entity_name": "退款原因",
+    "entity_type": "dimension",
+    "description": "售后申请理由",
+    "aliases": ["Reason", "原因"],
+    "metadata": { "table_name": "fact_refund", "column_name": "ref_reason" }
+  },
+  {
+    "entity_name": "配送商",
+    "entity_type": "dimension",
+    "description": "快递公司名称",
+    "aliases": ["顺丰", "中通", "Carrier"],
+    "metadata": { "table_name": "dim_logis", "column_name": "ship_name" }
+  },
+  {
+    "entity_name": "门店名称",
+    "entity_type": "dimension",
+    "description": "线下实体店店名",
+    "aliases": ["Shop", "分店"],
+    "metadata": { "table_name": "dim_shop", "column_name": "shop_name" }
+  },
+  {
+    "entity_name": "导购姓名",
+    "entity_type": "dimension",
+    "description": "负责客户的服务人员",
+    "aliases": ["Seller", "导购员"],
+    "metadata": { "table_name": "dim_staff", "column_name": "staff_name" }
+  },
+  {
+    "entity_name": "客户意向度",
+    "entity_type": "dimension",
+    "description": "潜客的购买欲望评级",
+    "aliases": ["意向", "线索等级"],
+    "metadata": { "table_name": "dim_lead", "column_name": "lead_score" }
+  },
+  {
+    "entity_name": "优惠券类型",
+    "entity_type": "dimension",
+    "description": "满减或立减分类",
+    "aliases": ["券种", "CouponType"],
+    "metadata": { "table_name": "dim_coupon", "column_name": "cp_type" }
+  },
+  {
+    "entity_name": "终端类型",
+    "entity_type": "dimension",
+    "description": "下单使用的设备",
+    "aliases": ["iOS", "安卓", "APP"],
+    "metadata": { "table_name": "fact_sales", "column_name": "terminal" }
+  },
+  {
+    "entity_name": "季度",
+    "entity_type": "dimension",
+    "description": "财报或统计季度",
+    "aliases": ["Quarter", "Q1", "Q4"],
+    "metadata": { "table_name": "dim_time", "column_name": "q_name" }
+  },
+  {
+    "entity_name": "价格区间",
+    "entity_type": "dimension",
+    "description": "商品价格的分布段",
+    "aliases": ["价格带", "档位"],
+    "metadata": { "table_name": "dim_item", "column_name": "price_range" }
+  }
+]

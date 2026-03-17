@@ -1,0 +1,1 @@
+-- TODO: add the 1536-dimension migration for OpenAI embeddings when the schema is finalized.

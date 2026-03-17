@@ -1,0 +1,30 @@
+{
+  "name": "@chatbi/kb-importer",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "echo build kb-importer",
+    "dev": "node --watch src/scripts/import-metadata.js",
+    "demo:jieba": "node examples/nodejieba-demo.js",
+    "import-metadata": "node src/scripts/import-metadata.js",
+    "search-test": "node src/test/search_test.js",
+    "search-test:llm": "node src/test/search_test_llm.js",
+    "lint": "echo lint kb-importer",
+    "typecheck": "echo typecheck skipped for js package",
+    "test": "echo test kb-importer",
+    "clean": "echo clean kb-importer"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.32",
+    "@langchain/ollama": "^1.2.6",
+    "@langchain/openai": "^1.2.13",
+    "@supabase/supabase-js": "^2.99.1",
+    "dotenv": "^16.6.1",
+    "nodejieba": "^3.5.7",
+    "p-limit": "^7.3.0",
+    "path": "^0.12.7",
+    "xlsx": "^0.18.5"
+  }
+}
